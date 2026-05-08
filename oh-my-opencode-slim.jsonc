@@ -1,0 +1,89 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+
+  // ════════════════════════════════════════════════════
+  //  PROJECT: notioncollegeos — 4-Model Free Stack
+  //  Models: MiniMax M2.5 Free | Nemotron 3 Super Free | Hy3 Preview Free | Big Pickle
+  // ════════════════════════════════════════════════════
+
+  "preset": "project-notioncollegeos",
+
+  "presets": {
+    // ── PROJECT PRESET: 4-model free stack ───────────────────────┐
+    "project-notioncollegeos": {
+      "orchestrator": { "model": "opencode/big-pickle" },
+      "oracle":       { "model": "opencode/hy3-preview-free", "variant": "medium" },
+      "designer":     { "model": "opencode/minimax-m2.5-free" },
+      "explorer":     { "model": "opencode/big-pickle" },
+      "librarian":    { "model": "opencode/hy3-preview-free", "variant": "medium" },
+      "fixer":        { "model": "opencode/nemotron-3-super-free" },
+    },
+  },
+
+  // ════════════════════════════════════════════════════
+  //  COUNCIL (@council)
+  // ════════════════════════════════════════════════════
+  "council": {
+    "master": {
+      "model": "opencode/hy3-preview-free",
+      "variant": "high",
+      "prompt": "Synthesize councillor perspectives into one definitive verdict. Prioritize: (1) correctness, (2) maintainability, (3) performance. Explicitly call out any dissenting views worth preserving.",
+    },
+    "default_preset": "project",
+    "master_timeout": 300000,
+    "councillors_timeout": 180000,
+    "councillor_retries": 3,
+    "master_fallback": ["opencode/big-pickle"],
+
+    "presets": {
+      "project": {
+        "master": {
+          "model": "opencode/hy3-preview-free",
+          "variant": "high",
+        },
+        "bigpickle": {
+          "model": "opencode/big-pickle",
+          "prompt": "Evaluate from a pragmatic implementation standpoint. Focus on code correctness, edge cases, and reliability.",
+        },
+        "minimax": {
+          "model": "opencode/minimax-m2.5-free",
+          "prompt": "Evaluate from a design, UX, and visual consistency perspective. Flag structural or presentation concerns.",
+        },
+        "nemotron": {
+          "model": "opencode/nemotron-3-super-free",
+          "prompt": "Evaluate from a systems and performance perspective. Identify bottlenecks, resource issues, and scaling risks.",
+        },
+      },
+    },
+  },
+
+  // ── FALLBACK CHAINS ────────────────────────────────────────
+  "fallback": {
+    "enabled": true,
+    "timeoutMs": 20000,
+    "retryDelayMs": 500,
+    "retry_on_empty": true,
+    "chains": {
+      "orchestrator": [
+        "opencode/big-pickle",
+        "opencode/hy3-preview-free"
+      ],
+      "oracle": [
+        "opencode/hy3-preview-free",
+        "opencode/big-pickle"
+      ],
+      "fixer": [
+        "opencode/nemotron-3-super-free",
+        "opencode/big-pickle"
+      ],
+    },
+  },
+
+  // ── TODO CONTINUATION ────────────────────────────────────────
+  "todoContinuation": {
+    "maxContinuations": 10,
+    "cooldownMs": 2500,
+    "autoEnable": false,
+    "autoEnableThreshold": 4,
+  },
+}
